@@ -1,0 +1,35 @@
+{
+  "name": "cf-pan",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Open-source cloud drive on Cloudflare Workers: R2 by default, 82 storage drivers, WebDAV.",
+  "license": "AGPL-3.0-only",
+  "packageManager": "pnpm@9.12.1",
+  "cloudflare": {
+    "label": "cf-pan 网盘",
+    "products": [
+      "Workers",
+      "D1",
+      "R2"
+    ],
+    "categories": [
+      "storage"
+    ]
+  },
+  "scripts": {
+    "dev": "pnpm --parallel -r --filter @cf-pan/web --filter @cf-pan/server dev",
+    "build": "pnpm --filter @cf-pan/web build",
+    "deploy": "wrangler d1 migrations apply DB --remote && wrangler deploy",
+    "typecheck": "pnpm -r typecheck",
+    "db:migrate": "wrangler d1 migrations apply DB --remote",
+    "db:migrate:local": "pnpm --filter @cf-pan/server db:migrate:local",
+    "gen:plugins": "node scripts/gen-plugins.mjs",
+    "check:plugins": "tsx scripts/check-plugins.mts",
+    "docs:drivers": "tsx scripts/gen-drivers-doc.mts",
+    "check:i18n": "tsx scripts/check-i18n.mts"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15",
+    "wrangler": "^4.171.0"
+  }
+}

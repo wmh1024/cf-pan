@@ -1,0 +1,16 @@
+{
+  "name": "cf-pan-driver-http-index",
+  "version": "1.0.0",
+  "description": "cf-pan remote driver template: browse nginx/Apache autoindex directory listings",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "keywords": ["cf-pan-driver"],
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": { "@cf-pan/sdk": "workspace:*" },
+  "devDependencies": { "@cloudflare/workers-types": "^5.20261203.1", "typescript": "~5.9.3", "wrangler": "^4.171.0" }
+}

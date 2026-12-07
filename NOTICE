@@ -1,0 +1,22 @@
+cf-pan
+Copyright (C) 2026 cf-pan contributors
+
+This program is free software: you can redistribute it and/or modify it under the terms of
+the GNU Affero General Public License as published by the Free Software Foundation, version 3.
+See LICENSE for the full text.
+
+Third-party work
+----------------
+
+* OpenList (https://github.com/OpenListTeam/OpenList), AGPL-3.0.
+  Most storage drivers under plugins/ are TypeScript ports of OpenList's Go drivers
+  (drivers/<name>/), including their request signing, crypto and API logic.
+  Copyright (C) OpenList / AList contributors.
+
+* OpenList driver dependencies whose logic was ported (see the driver sources for details),
+  e.g. SheltonZhu/115driver, OpenListTeam/115-sdk-go, go-mega, go-srp, and the
+  wopan / weiyun / mopan / halalcloud SDKs — each under its own license.
+
+* rclone (https://github.com/rclone/rclone), MIT.
+  plugins/crypt implements rclone's crypt format, including the base32768 and EME
+  name-encryption schemes and the obfuscation key used for `___Obfuscated___` values.

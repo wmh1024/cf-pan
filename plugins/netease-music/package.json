@@ -1,0 +1,11 @@
+{
+  "name": "@cf-pan/driver-netease-music",
+  "version": "1.0.0",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": { "typecheck": "tsc -p ." },
+  "dependencies": { "@cf-pan/sdk": "workspace:*" },
+  "devDependencies": { "@cloudflare/workers-types": "^5.20261203.1", "typescript": "~5.9.3" }
+}

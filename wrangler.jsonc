@@ -1,0 +1,33 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cf-pan",
+  "main": "apps/server/src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+
+  // Frontend (apps/web) build output, served as static assets with SPA fallback.
+  // API, download and WebDAV routes are handled by the Worker first.
+  "assets": {
+    "directory": "apps/web/dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/d/*", "/dav", "/dav/*", "/s3", "/s3/*"]
+  },
+
+  // Metadata: users, mounts, shares, settings, driver state.
+  // The "Deploy to Cloudflare" button provisions a new database and replaces this id.
+  // Deploying by hand: run `npx wrangler d1 create cf-pan` and paste the returned id here.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "acher-pan",
+      "database_id": "7fd2bb8e-6e3a-4381-9345-0ffe485104df",
+      "migrations_dir": "apps/server/migrations"
+    }
+  ],
+
+  // Default storage. The first-run setup creates an R2 mount at "/" using this binding.
+  "r2_buckets": [{ "binding": "BUCKET", "bucket_name": "acher-pan","preview_bucket_name": "acher-pan" }]
+
+  // Remote driver plugins (optional): see "Host 侧" in docs/PLUGIN_SPEC.md §14.
+}
